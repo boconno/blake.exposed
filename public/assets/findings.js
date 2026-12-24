@@ -78,13 +78,12 @@
   function card(f) {
     const [label, cls] = CHIP[f.status] || ["", ""];
     const role = f.role === "follow_up" ? `<span class="chip">Follow-up</span>` : "";
-    return `<article class="card ${f.role === "primary" ? "primary" : ""}" id="${esc(f.id)}">
+    return `<article class="card${f.role === "primary" ? " primary" : ""}${f.result ? " answered" : ""}" id="${esc(f.id)}">
       <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip ${cls}">${esc(label)}</span>${role}</div>
       <h2>${esc(f.question)}</h2>
       <p class="how">${esc(f.plain)}</p>
       ${body(f)}
-      <p class="meta"><span>Question written down ${esc(longDate(f.asked_on))}</span>
-        <a href="https://github.com/boconno/insights/blob/main/findings/${encodeURIComponent(f.id)}.yaml">Exact question and method</a></p>
+      <p class="meta"><a href="https://github.com/boconno/insights/blob/main/findings/${encodeURIComponent(f.id)}.yaml">Exact question and method</a></p>
     </article>`;
   }
 
