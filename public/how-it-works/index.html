@@ -19,17 +19,16 @@
   .step b { font: 700 20px/1.15 var(--head); }
   .step p { font-size: 15px; color: var(--on-night-2); }
   .leave { background: #fff4ef; }
-  .leave .wrap { display: flex; flex-wrap: wrap; gap: 40px; align-items: center; }
-  .leave .text { flex: 1 1 340px; }
-  .leave h2 { font-size: 34px; margin-bottom: 12px; }
-  .leave .text p { font-size: 17px; color: var(--ink-2); margin-bottom: 24px; }
-  .stepper { flex: 1.2 1 420px; background: #fff; border-radius: 18px; padding: 28px; border: 1px solid #f3d6ca; }
-  .dots { display: flex; gap: 6px; margin-bottom: 22px; }
-  .dots span { flex: 1; height: 6px; border-radius: 3px; background: #f3d6ca; }
-  .dots span.on { background: var(--accent); }
-  #s-name { font-size: 15px; color: #8a2a0c; font-weight: 600; }
-  #s-value { font: 700 clamp(44px, 7vw, 76px)/1.05 var(--head); margin-top: 6px; }
-  #s-text { margin-top: 14px; color: var(--ink-2); min-height: 4.6em; }
+  .leave h2 { font-size: 34px; margin-bottom: 26px; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+  .col { background: #fff; border-radius: 16px; padding: 24px 26px; border: 1px solid #f3d6ca; }
+  .col h3 { font-size: 20px; margin-bottom: 14px; }
+  .col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .col li { padding-left: 30px; position: relative; }
+  .col li::before { position: absolute; left: 0; top: 0; font-weight: 700; }
+  .col.yes li::before { content: "✓"; color: #2f9e6a; }
+  .col.no li::before { content: "✕"; color: var(--accent); }
+  .leave .note { margin-top: 22px; font-size: 17px; color: var(--ink-2); max-width: 46em; }
   .hood { background: #fff; }
   .hood h2 { font-size: 34px; margin-bottom: 8px; }
   .hood .wrap > p { font-size: 17px; color: var(--muted); max-width: 42em; margin-bottom: 28px; }
@@ -85,9 +84,9 @@
         <p>Last night's sleep sits next to today's spending and last night's TV, so they can be compared.</p>
       </div>
       <div class="step">
-        <svg viewBox="0 0 120 80" aria-hidden="true"><rect x="10" y="26" width="34" height="28" rx="5" fill="#4a4f60"/><text x="27" y="45" text-anchor="middle" font-size="12" fill="#e4e6ee" font-family="Inter, sans-serif">7h 12m</text><path d="M50 40 L70 40 M64 34 L70 40 L64 46" stroke="#ff8a63" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="76" y="26" width="34" height="28" rx="5" fill="#ff6a3d"/><text x="93" y="45" text-anchor="middle" font-size="14" font-weight="700" fill="#15171c" font-family="Inter, sans-serif">103</text></svg>
+        <svg viewBox="0 0 120 80" aria-hidden="true"><rect x="10" y="26" width="34" height="28" rx="5" fill="#4a4f60"/><text x="27" y="45" text-anchor="middle" font-size="14" font-weight="700" fill="#e4e6ee" font-family="Inter, sans-serif">84%</text><path d="M50 40 L70 40 M64 34 L70 40 L64 46" stroke="#ff8a63" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="76" y="26" width="34" height="28" rx="5" fill="#ff6a3d"/><text x="93" y="45" text-anchor="middle" font-size="14" font-weight="700" fill="#15171c" font-family="Inter, sans-serif">103</text></svg>
         <b>Turned into "more or less than usual"</b>
-        <p>Only that leaves the house. The real hours and dollars never do.</p>
+        <p>Only that leaves the house. My real scores, times and dollars never do.</p>
       </div>
     </div>
   </div>
@@ -95,21 +94,27 @@
 
 <section class="band leave">
   <div class="wrap">
-    <div class="text">
-      <h2>What leaves my house, and what doesn't</h2>
-      <p>Step through what happens to one number before anything is put on this site. Each step throws information away on purpose.</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <button class="btn ghost" id="s-prev" type="button">Back</button>
-        <button class="btn ink" id="s-next" type="button">Next step</button>
+    <h2>What you'll see here, and what you won't</h2>
+    <div class="cols">
+      <div class="col yes">
+        <h3>You'll see</h3>
+        <ul>
+          <li>Whether something went up or down</li>
+          <li>Roughly by how much, as a percentage</li>
+          <li>Trends, week by week</li>
+        </ul>
+      </div>
+      <div class="col no">
+        <h3>You'll never see</h3>
+        <ul>
+          <li>My actual sleep score, or how long I slept</li>
+          <li>What I spent, or where</li>
+          <li>What time I went to bed or turned off the TV</li>
+          <li>Anything from the last two weeks</li>
+        </ul>
       </div>
     </div>
-    <div class="stepper" aria-live="polite">
-      <div class="dots" id="s-dots"><span class="on"></span><span></span><span></span><span></span><span></span></div>
-      <p id="s-name">1 · Inside the house</p>
-      <p id="s-value">7h 12m</p>
-      <p id="s-text">One night of sleep, exactly as my watch recorded it. This never leaves the computer at home.</p>
-      <p class="small" style="margin-top:18px;color:#6b5b55">Example values, not my real data.</p>
-    </div>
+    <p class="note">Every number is compared with my own normal. "Slept 5% better than usual" tells you nothing about how well I actually sleep.</p>
   </div>
 </section>
 
