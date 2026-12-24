@@ -1,0 +1,49 @@
+{
+ "schema_version": 1,
+ "generated_on": "2026-12-24",
+ "data_through": "2026-12-10",
+ "findings": [
+  {
+   "id": "bedtime-drift-and-spending",
+   "role": "follow_up",
+   "question": "When my bedtime drifts later for a week, does my spending change?",
+   "plain": "Weeks whose typical bedtime is at least 45 minutes later than the four weeks before, against that week's spending, compared with my other weeks.",
+   "asked_on": "2026-12-24",
+   "group_label": "weeks my bedtime drifted later",
+   "unit": "week",
+   "question_fingerprint": "b1b3f28c827d3913cd6d30dab5d9039c1fb328d79056c6835ab0821a477cbba8",
+   "status": "waiting",
+   "waiting_for": [
+    "whoop"
+   ]
+  },
+  {
+   "id": "late-tv-and-sleep",
+   "role": "primary",
+   "question": "When the TV goes off later than usual, do I sleep worse?",
+   "plain": "Evenings in my latest quarter by when viewing ended, against that night's sleep performance, compared with my other TV evenings. Clock times are never shown.",
+   "asked_on": "2026-12-24",
+   "group_label": "evenings the TV went off latest",
+   "unit": "night",
+   "question_fingerprint": "ad8bc47df23a76bacb36087ebd69394b4a7e3cb013d7c5657b0e8c7300c81b9e",
+   "status": "waiting",
+   "waiting_for": [
+    "whoop"
+   ]
+  },
+  {
+   "id": "sleep-and-next-day-spending",
+   "role": "primary",
+   "question": "After my worst nights of sleep, do I spend more the next day?",
+   "plain": "Nights in my worst quarter by sleep performance, against spending on the day I woke up, compared with the rest of my days.",
+   "asked_on": "2026-12-24",
+   "group_label": "my worst nights",
+   "unit": "night",
+   "question_fingerprint": "317a4b8a5f95066d03b616f1795e5b7cac0b85c5ad9a2b61e80466ccc2a2b7fb",
+   "status": "waiting",
+   "waiting_for": [
+    "whoop"
+   ]
+  }
+ ]
+}

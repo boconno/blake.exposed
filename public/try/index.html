@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try it yourself · blake.exposed</title>
+<meta name="description" content="Would you trust this result? Test the method behind my findings on a made-up person: hide an effect, shuffle the labels, and ask questions of pure noise.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  .hero h1 { font-size: clamp(34px, 4.4vw, 52px); max-width: 15em; }
+  .hero > .wrap > p { margin: 14px 0 36px; font-size: 19px; color: var(--on-night); max-width: 38em; }
+  .row { display: flex; flex-wrap: wrap; gap: 28px; align-items: stretch; }
+  .panel { background: var(--night-2); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+  .panel.controls { flex: 1 1 320px; }
+  .panel.view { flex: 1.6 1 440px; }
+  .panel b.h { font: 700 22px/1.1 var(--head); }
+  .panel p { font-size: 15px; color: var(--on-night-2); }
+  label { display: flex; justify-content: space-between; font-size: 15px; }
+  label output { color: var(--spend); font-weight: 700; }
+  input[type=range] { width: 100%; height: 44px; accent-color: var(--accent); }
+  #verdict { font: 700 clamp(28px, 3.4vw, 40px)/1.1 var(--head); }
+  .scale { position: relative; height: 108px; margin-top: 6px; }
+  .scale .zero { position: absolute; left: 50%; top: 0; bottom: 26px; width: 1px; background: #6b7085; }
+  .scale .truth { position: absolute; top: 0; bottom: 26px; width: 2px; margin-left: -1px; background: var(--sleep); }
+  .scale .truth-l { position: absolute; top: -2px; transform: translateX(5px); font-size: 13px; color: #a9bcff; }
+  .scale .ci { position: absolute; top: 38px; height: 20px; background: var(--accent); opacity: 0.35; border-radius: 10px; }
+  .scale .est { position: absolute; top: 34px; width: 28px; height: 28px; margin-left: -14px; background: var(--accent); border-radius: 50%; border: 3px solid var(--night-2); }
+  .scale .ticks { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; font-size: 13px; color: var(--on-night-3); }
+  .light { background: #f4f6fb; }
+  .split { display: flex; flex-wrap: wrap; gap: 36px; align-items: center; }
+  .split .text { flex: 1 1 320px; }
+  .split .text h2 { font-size: 30px; margin-bottom: 12px; }
+  .split .text p { font-size: 17px; color: var(--ink-2); margin-bottom: 14px; }
+  .split .pic { flex: 1.6 1 440px; }
+  .hist { background: #fff; border-radius: 16px; padding: 24px; border: 1px solid #dde0ea; }
+  .bars { position: relative; height: 180px; display: flex; align-items: flex-end; gap: 2px; }
+  .bars div { flex: 1; background: #b9bfcf; border-radius: 2px 2px 0 0; }
+  .bars .real { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: var(--accent); }
+  .axis { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .qs { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+  .qs div { border-radius: 10px; padding: 10px; background: #eef0f6; font-size: 13px; line-height: 1.3; }
+  .qs div b { display: block; font-size: 15px; }
+  .qs div.hit { background: var(--accent); }
+  .white { background: #fff; }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="/" aria-label="blake.exposed, home">blake<span class="dot"></span>exposed</a>
+  <nav aria-label="Site">
+    <a href="/findings/">Findings</a>
+    <a href="/how-it-works/">How it works</a>
+    <a href="/try/" aria-current="page">Try it yourself</a>
+    <a href="https://github.com/boconno/insights">Code</a>
+  </nav>
+</header>
+
+<section class="band dark hero">
+  <div class="wrap">
+    <h1>Would you trust this result? Test my method yourself</h1>
+    <p>Everything here runs on a made-up person, so you can see the truth and check whether my method finds it. None of it is my real data.</p>
+    <div class="row">
+      <div class="panel controls">
+        <b class="h">1 · Hide an effect</b>
+        <p>Decide the truth: how much more does this person spend after a bad night?</p>
+        <div><label for="effect"><span>True effect</span><output id="effect-out">+10%</output></label>
+          <input id="effect" type="range" min="0" max="30" step="1" value="10"></div>
+        <div><label for="nights"><span>Nights of data</span><output id="nights-out">90</output></label>
+          <input id="nights" type="range" min="30" max="360" step="10" value="90"></div>
+        <button class="btn line" id="rerun" type="button">Collect a different set of nights</button>
+      </div>
+      <div class="panel view" aria-live="polite">
+        <p>What my method sees</p>
+        <p id="verdict">Can't tell yet</p>
+        <p id="verdict-text"></p>
+        <div class="scale">
+          <div class="zero"></div>
+          <div class="truth" id="truth"></div><div class="truth-l" id="truth-l">truth</div>
+          <div class="ci" id="ci"></div>
+          <div class="est" id="est"></div>
+          <div class="ticks"><span>−30%</span><span>no difference</span><span>+30%</span></div>
+        </div>
+        <p class="small" id="legend" style="color:var(--on-night-3)"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band light">
+  <div class="wrap split">
+    <div class="text">
+      <h2>2 · Could it be luck?</h2>
+      <p>Shuffle which nights count as "bad" and run the comparison again. Shuffled labels have no real link to spending, so whatever they show is pure luck.</p>
+      <p>If the real result (orange line) sits among the grey bars, luck explains it just as well.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <button class="btn ink" id="shuffle" type="button">Shuffle 50 times</button>
+        <button class="btn ghost" id="clear" type="button">Clear</button>
+      </div>
+    </div>
+    <div class="pic hist">
+      <div class="bars" id="bars"><span class="real" id="real"></span></div>
+      <div class="axis"><span>−30%</span><span>no difference</span><span>+30%</span></div>
+      <p id="shuffle-text" style="margin-top:14px">No shuffles yet. Press the button to see what luck alone looks like.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band white">
+  <div class="wrap split">
+    <div class="text">
+      <h2>3 · Why I write my questions down first</h2>
+      <p>Ask 20 questions of data that is pure noise. On average about one will look "significant" anyway. If I tried every combination and only showed you the winner, you'd be fooled. So each question is dated before I see any results.</p>
+      <button class="btn ink" id="ask" type="button">Ask 20 questions of noise</button>
+    </div>
+    <div class="pic">
+      <div class="qs" id="qs"></div>
+      <p id="q-text" style="margin-top:14px">Press the button. Every answer comes from random numbers.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <span>The real findings use exactly this method, on my real data.</span>
+    <a href="/findings/">Back to the findings</a>
+  </div>
+</footer>
+
+<script src="/assets/try.js"></script>
+</body>
+</html>

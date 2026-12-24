@@ -1,21 +1,71 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>hello</title>
-  <style>
-    html, body { height: 100%; margin: 0; }
-    body {
-      display: flex; align-items: center; justify-content: center;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-      background: #fafafa; color: #111;
-    }
-    h1 { font-size: clamp(3rem, 12vw, 8rem); font-weight: 600; letter-spacing: -0.03em; margin: 0; }
-    @media (prefers-color-scheme: dark) { body { background: #111; color: #fafafa; } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>blake.exposed</title>
+<meta name="description" content="Blake O'Connor: analytics manager by day, and a home data platform that asks questions about my own life after hours.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  body { display: flex; flex-direction: column; min-height: 100vh; padding: 40px max(4vw, 16px) 28px; }
+  /* The wordmark and the coat share one centred grid, so the dot always sits over the gap. */
+  .figure { --gap: clamp(28px, 4vw, 44px); width: 100%; max-width: 900px; margin: 0 auto; flex: 1; display: flex; flex-direction: column; align-items: center; }
+  .word { width: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; font: 700 clamp(30px, 4.4vw, 52px)/1 var(--head); text-decoration: none; color: var(--ink); }
+  .word .l { text-align: right; }
+  .word .head { width: 0.9em; height: 0.9em; border-radius: 50%; background: var(--ink); margin-top: 0.12em; }
+  .coat { width: 100%; display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 420px); justify-content: center; column-gap: var(--gap); margin-top: 18px; transition: column-gap 0.5s ease; }
+  body:has(.word:hover) .coat, body:has(.word:focus-visible) .coat { column-gap: calc(var(--gap) + 18px); }
+  .flap { position: relative; background: var(--khaki); min-height: 590px; display: flex; flex-direction: column; gap: 12px; }
+  .flap.l { clip-path: polygon(0 7%, 100% 0, 86% 100%, 0 100%); padding: 64px 18% 40px 32px; }
+  .flap.r { clip-path: polygon(0 0, 100% 7%, 100% 100%, 14% 100%); padding: 64px 32px 40px 18%; }
+  .flap h2 { font-size: 28px; }
+  .flap p { color: #2e2a24; }
+  .flap a { text-decoration: none; border-bottom: 1.5px solid var(--ink); padding: 5px 0; align-self: flex-start; }
+  .flap a:hover { border-bottom-width: 3px; }
+  .belt { position: absolute; left: 0; right: 0; top: 446px; height: 4px; background: var(--khaki-dark); }
+  .legs { display: flex; gap: 12px; }
+  .legs span { width: 7px; height: 64px; background: var(--ink); border-radius: 0 0 2px 2px; }
+  .name { margin-top: 28px; text-align: center; }
+  @media (max-width: 640px) {
+    body { padding-top: 28px; }
+    .coat { grid-template-columns: 1fr; row-gap: 14px; }
+    .flap { min-height: 0; }
+    .flap.l, .flap.r { clip-path: none; padding: 26px 22px; }
+    .belt, .legs { display: none; }
+  }
+</style>
 </head>
 <body>
-  <h1>hello</h1>
+<main class="figure">
+  <a class="word" href="/" aria-label="blake.exposed, home">
+    <span class="l">blake</span><span class="head" aria-hidden="true"></span><span>exposed</span>
+  </a>
+  <div class="coat">
+    <section class="flap l" aria-labelledby="day">
+      <h2 id="day">By day</h2>
+      <p>Analytics manager at the Associated Press. I build the warehouse and run the experiments behind product decisions.</p>
+      <a href="/resume.pdf">Résumé</a>
+      <a href="https://www.linkedin.com/in/blakeoconnor21/">LinkedIn</a>
+      <a href="https://github.com/boconno">GitHub</a>
+      <span class="belt" aria-hidden="true"></span>
+    </section>
+    <section class="flap r" aria-labelledby="night">
+      <h2 id="night">After hours</h2>
+      <p>A home data platform that asks questions about my own life. And some music.</p>
+      <a href="/findings/">Findings</a>
+      <a href="/how-it-works/">How it works</a>
+      <a href="/try/">Test my method</a>
+      <a href="https://github.com/boconno/pipeline-monitor">Pipeline monitor</a>
+      <a href="https://soundcloud.com/apollotakesflight">SoundCloud</a>
+      <span class="belt" aria-hidden="true"></span>
+    </section>
+  </div>
+  <div class="legs" aria-hidden="true"><span></span><span></span></div>
+  <p class="name small muted">Blake O'Connor</p>
+</main>
 </body>
 </html>

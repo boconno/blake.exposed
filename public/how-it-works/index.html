@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works · blake.exposed</title>
+<meta name="description" content="How one night of sleep becomes a dot on a chart: a home data platform, what leaves the house and what never does, and the tools under the hood.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  .hero h1 { font-size: clamp(34px, 4.4vw, 52px); max-width: 16em; }
+  .hero > .wrap > p { margin: 16px 0 36px; font-size: 19px; color: var(--on-night); max-width: 36em; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+  .step { background: var(--night-2); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+  .step svg { width: 100%; height: 90px; }
+  .step b { font: 700 20px/1.15 var(--head); }
+  .step p { font-size: 15px; color: var(--on-night-2); }
+  .leave { background: #fff4ef; }
+  .leave .wrap { display: flex; flex-wrap: wrap; gap: 40px; align-items: center; }
+  .leave .text { flex: 1 1 340px; }
+  .leave h2 { font-size: 34px; margin-bottom: 12px; }
+  .leave .text p { font-size: 17px; color: var(--ink-2); margin-bottom: 24px; }
+  .stepper { flex: 1.2 1 420px; background: #fff; border-radius: 18px; padding: 28px; border: 1px solid #f3d6ca; }
+  .dots { display: flex; gap: 6px; margin-bottom: 22px; }
+  .dots span { flex: 1; height: 6px; border-radius: 3px; background: #f3d6ca; }
+  .dots span.on { background: var(--accent); }
+  #s-name { font-size: 15px; color: #8a2a0c; font-weight: 600; }
+  #s-value { font: 700 clamp(44px, 7vw, 76px)/1.05 var(--head); margin-top: 6px; }
+  #s-text { margin-top: 14px; color: var(--ink-2); min-height: 4.6em; }
+  .hood { background: #fff; }
+  .hood h2 { font-size: 34px; margin-bottom: 8px; }
+  .hood .wrap > p { font-size: 17px; color: var(--muted); max-width: 42em; margin-bottom: 28px; }
+  details { border: 1px solid #dde0ea; border-radius: 14px; margin-bottom: 10px; overflow: hidden; }
+  summary { list-style: none; cursor: pointer; min-height: 56px; padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; }
+  summary::-webkit-details-marker { display: none; }
+  summary .k { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+  summary b { font: 700 19px/1.2 var(--head); flex: 0 0 9em; }
+  summary span.t { color: var(--muted); font-size: 15px; flex: 1 1 260px; }
+  summary::after { content: "+"; font-size: 20px; color: var(--muted); }
+  details[open] summary { background: #eef0f6; }
+  details[open] summary::after { content: "−"; }
+  details .in { padding: 6px 20px 20px 50px; display: grid; gap: 8px; }
+  details .in p { max-width: 52em; }
+  details .in .small a { color: #1a36a8; }
+  .next { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="/" aria-label="blake.exposed, home">blake<span class="dot"></span>exposed</a>
+  <nav aria-label="Site">
+    <a href="/findings/">Findings</a>
+    <a href="/how-it-works/" aria-current="page">How it works</a>
+    <a href="/try/">Try it yourself</a>
+    <a href="https://github.com/boconno/insights">Code</a>
+  </nav>
+</header>
+
+<section class="band dark hero">
+  <div class="wrap">
+    <h1>How one night of sleep becomes a dot on a chart</h1>
+    <p>Three things in my life keep a diary without me lifting a finger. Here is the trip each entry takes, from my wrist to this website.</p>
+    <div class="steps">
+      <div class="step">
+        <svg viewBox="0 0 120 80" aria-hidden="true"><rect x="8" y="22" width="30" height="40" rx="6" fill="#7d9bff"/><rect x="14" y="30" width="18" height="4" rx="2" fill="#1f222b"/><rect x="14" y="38" width="12" height="4" rx="2" fill="#1f222b"/><rect x="45" y="18" width="30" height="44" rx="6" fill="#ff8a63"/><rect x="51" y="27" width="18" height="4" rx="2" fill="#1f222b"/><rect x="51" y="35" width="10" height="4" rx="2" fill="#1f222b"/><rect x="82" y="24" width="30" height="38" rx="6" fill="#c7b6ff"/><rect x="88" y="32" width="18" height="4" rx="2" fill="#1f222b"/><rect x="88" y="40" width="14" height="4" rx="2" fill="#1f222b"/></svg>
+        <b>Three diaries</b>
+        <p>My watch logs sleep. My card logs purchases. My TV logs when it's on.</p>
+      </div>
+      <div class="step">
+        <svg viewBox="0 0 120 80" aria-hidden="true"><rect x="30" y="30" width="60" height="38" rx="5" fill="#3fb37f"/><rect x="38" y="38" width="14" height="10" rx="2" fill="#15171c"/><circle cx="74" cy="44" r="5" fill="#e4e6ee"/><circle cx="60" cy="16" r="11" fill="none" stroke="#ff8a63" stroke-width="3"/><path d="M60 10 L60 16 L65 19" stroke="#ff8a63" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+        <b>Collected every morning</b>
+        <p>A computer the size of a deck of cards, on a shelf at home, picks up each diary on a schedule.</p>
+      </div>
+      <div class="step">
+        <svg viewBox="0 0 120 80" aria-hidden="true"><rect x="20" y="10" width="80" height="60" rx="6" fill="#e4e6ee"/><path d="M30 26 l5 5 l9 -10" stroke="#3fb37f" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="52" y="23" width="38" height="5" rx="2" fill="#9aa0b4"/><path d="M30 44 l5 5 l9 -10" stroke="#3fb37f" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="52" y="41" width="30" height="5" rx="2" fill="#9aa0b4"/><path d="M31 56 l11 10 M42 56 l-11 10" stroke="#ff6a3d" stroke-width="4" stroke-linecap="round"/><rect x="52" y="59" width="34" height="5" rx="2" fill="#9aa0b4"/><line x1="50" y1="61" x2="90" y2="61" stroke="#ff6a3d" stroke-width="2"/></svg>
+        <b>Cleaned and checked</b>
+        <p>Hundreds of automatic checks catch duplicates, impossible values and gaps before anything is used.</p>
+      </div>
+      <div class="step">
+        <svg viewBox="0 0 120 80" aria-hidden="true"><line x1="10" y1="20" x2="110" y2="20" stroke="#7d9bff" stroke-width="4"/><line x1="10" y1="40" x2="110" y2="40" stroke="#ff8a63" stroke-width="4"/><line x1="10" y1="60" x2="110" y2="60" stroke="#c7b6ff" stroke-width="4"/><rect x="66" y="10" width="16" height="60" rx="4" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="74" cy="20" r="4" fill="#7d9bff"/><circle cx="74" cy="40" r="4" fill="#ff8a63"/><circle cx="74" cy="60" r="4" fill="#c7b6ff"/></svg>
+        <b>Lined up by date</b>
+        <p>Last night's sleep sits next to today's spending and last night's TV, so they can be compared.</p>
+      </div>
+      <div class="step">
+        <svg viewBox="0 0 120 80" aria-hidden="true"><rect x="10" y="26" width="34" height="28" rx="5" fill="#4a4f60"/><text x="27" y="45" text-anchor="middle" font-size="12" fill="#e4e6ee" font-family="Inter, sans-serif">7h 12m</text><path d="M50 40 L70 40 M64 34 L70 40 L64 46" stroke="#ff8a63" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="76" y="26" width="34" height="28" rx="5" fill="#ff6a3d"/><text x="93" y="45" text-anchor="middle" font-size="14" font-weight="700" fill="#15171c" font-family="Inter, sans-serif">103</text></svg>
+        <b>Turned into "more or less than usual"</b>
+        <p>Only that leaves the house. The real hours and dollars never do.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band leave">
+  <div class="wrap">
+    <div class="text">
+      <h2>What leaves my house, and what doesn't</h2>
+      <p>Step through what happens to one number before anything is put on this site. Each step throws information away on purpose.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn ghost" id="s-prev" type="button">Back</button>
+        <button class="btn ink" id="s-next" type="button">Next step</button>
+      </div>
+    </div>
+    <div class="stepper" aria-live="polite">
+      <div class="dots" id="s-dots"><span class="on"></span><span></span><span></span><span></span><span></span></div>
+      <p id="s-name">1 · Inside the house</p>
+      <p id="s-value">7h 12m</p>
+      <p id="s-text">One night of sleep, exactly as my watch recorded it. This never leaves the computer at home.</p>
+      <p class="small" style="margin-top:18px;color:#6b5b55">Example values, not my real data.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band hood">
+  <div class="wrap">
+    <h2>Under the hood</h2>
+    <p>For the technically curious: the same journey as a data platform. Open any layer to see the tools, the design decision behind it and the code.</p>
+    <div id="layers"></div>
+    <div class="next">
+      <a class="btn hot" href="/try/">Next: could a result be luck?</a>
+      <a class="btn ghost" href="/findings/">Back to the findings</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <span>Every design decision is written down as a numbered record.</span>
+    <a href="https://github.com/boconno/insights/tree/main/docs/adr">Read the decision records</a>
+  </div>
+</footer>
+
+<script src="/assets/how.js"></script>
+</body>
+</html>
