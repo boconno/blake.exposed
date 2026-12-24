@@ -14,6 +14,7 @@
   .hero h1 { font-size: clamp(34px, 4.4vw, 52px); max-width: 16em; }
   .hero > .wrap > p { margin: 16px 0 36px; font-size: 19px; color: var(--on-night); max-width: 36em; }
   .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+  @media (min-width: 1100px) { .steps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; } .step { padding: 20px; } }
   .step { background: var(--night-2); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
   .step svg { width: 100%; height: 90px; }
   .step b { font: 700 20px/1.15 var(--head); }
@@ -76,7 +77,7 @@
       <div class="step">
         <svg viewBox="0 0 120 80" aria-hidden="true"><rect x="20" y="10" width="80" height="60" rx="6" fill="#e4e6ee"/><path d="M30 26 l5 5 l9 -10" stroke="#3fb37f" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="52" y="23" width="38" height="5" rx="2" fill="#9aa0b4"/><path d="M30 44 l5 5 l9 -10" stroke="#3fb37f" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="52" y="41" width="30" height="5" rx="2" fill="#9aa0b4"/><path d="M31 56 l11 10 M42 56 l-11 10" stroke="#ff6a3d" stroke-width="4" stroke-linecap="round"/><rect x="52" y="59" width="34" height="5" rx="2" fill="#9aa0b4"/><line x1="50" y1="61" x2="90" y2="61" stroke="#ff6a3d" stroke-width="2"/></svg>
         <b>Cleaned and checked</b>
-        <p>Hundreds of automatic checks catch duplicates, impossible values and gaps before anything is used.</p>
+        <p>Dozens of automatic checks catch duplicates, impossible values and gaps before anything is used.</p>
       </div>
       <div class="step">
         <svg viewBox="0 0 120 80" aria-hidden="true"><line x1="10" y1="20" x2="110" y2="20" stroke="#7d9bff" stroke-width="4"/><line x1="10" y1="40" x2="110" y2="40" stroke="#ff8a63" stroke-width="4"/><line x1="10" y1="60" x2="110" y2="60" stroke="#c7b6ff" stroke-width="4"/><rect x="66" y="10" width="16" height="60" rx="4" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="74" cy="20" r="4" fill="#7d9bff"/><circle cx="74" cy="40" r="4" fill="#ff8a63"/><circle cx="74" cy="60" r="4" fill="#c7b6ff"/></svg>
