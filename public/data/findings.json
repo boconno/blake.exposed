@@ -7,11 +7,11 @@
    "id": "bedtime-drift-and-spending",
    "role": "follow_up",
    "question": "When my bedtime drifts later for a week, does my spending change?",
-   "plain": "Weeks whose typical bedtime is at least 45 minutes later than the four weeks before, against that week's spending, compared with my other weeks.",
+   "plain": "I find the weeks when I typically went to bed at least 45 minutes later than in the four weeks before, and compare my spending in those weeks with my other weeks.",
    "asked_on": "2026-12-24",
    "group_label": "weeks my bedtime drifted later",
    "unit": "week",
-   "question_fingerprint": "b1b3f28c827d3913cd6d30dab5d9039c1fb328d79056c6835ab0821a477cbba8",
+   "question_fingerprint": "5633730d3b10b8fd6e112c09bac0647a2197f07f976f153ec866141aae42d376",
    "status": "waiting",
    "waiting_for": [
     "whoop"
@@ -21,11 +21,11 @@
    "id": "late-tv-and-sleep",
    "role": "primary",
    "question": "When the TV goes off later than usual, do I sleep worse?",
-   "plain": "Evenings in my latest quarter by when viewing ended, against that night's sleep performance, compared with my other TV evenings. Clock times are never shown.",
+   "plain": "I take the 1 in 4 TV evenings when the TV went off latest and compare my WHOOP sleep score those nights with my other TV evenings. Clock times are never shown.",
    "asked_on": "2026-12-24",
    "group_label": "evenings the TV went off latest",
    "unit": "night",
-   "question_fingerprint": "ad8bc47df23a76bacb36087ebd69394b4a7e3cb013d7c5657b0e8c7300c81b9e",
+   "question_fingerprint": "f574a93b8f2fe728e6eb4d2aad7f4918bfa0f885263b888385bfed8be9338e60",
    "status": "waiting",
    "waiting_for": [
     "whoop"
@@ -35,11 +35,11 @@
    "id": "sleep-and-next-day-spending",
    "role": "primary",
    "question": "After my worst nights of sleep, do I spend more the next day?",
-   "plain": "Nights in my worst quarter by sleep performance, against spending on the day I woke up, compared with the rest of my days.",
+   "plain": "I take the 1 in 4 nights with my lowest WHOOP sleep scores and compare what I spent the next day with what I spent on my other days.",
    "asked_on": "2026-12-24",
    "group_label": "my worst nights",
    "unit": "night",
-   "question_fingerprint": "317a4b8a5f95066d03b616f1795e5b7cac0b85c5ad9a2b61e80466ccc2a2b7fb",
+   "question_fingerprint": "a80c04d2fd43d07a1c263a9ced95f92c2a2a5b99bb7416efc023629ddbf6601c",
    "status": "waiting",
    "waiting_for": [
     "whoop"
