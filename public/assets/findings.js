@@ -50,8 +50,7 @@
 
   function body(f) {
     if (f.status === "waiting") {
-      const who = f.waiting_for.map((d) => DOMAINS[d] || d).join(" and ");
-      return `<p class="takeaway pending">Waiting for ${esc(who)} to join the platform.</p>`;
+      return ""; // said once, above the cards (see notice)
     }
     if (f.status === "not_enough_data") {
       return progress(f) + `<p class="takeaway pending">Not enough data yet to say anything honest.</p>`;
@@ -87,11 +86,19 @@
     </article>`;
   }
 
+  // One line above the cards for every source still to join, instead of one per card.
+  function notice(list) {
+    const waiting = [...new Set(list.filter((f) => f.status === "waiting").flatMap((f) => f.waiting_for))];
+    if (!waiting.length) return "";
+    const who = waiting.map((d) => DOMAINS[d] || d).join(" and ");
+    return `<p class="notice">Waiting for ${esc(who)} to join the platform. The questions marked "Waiting" start as soon as it does.</p>`;
+  }
+
   function render(doc) {
     // Answered first, then the main questions, then follow-ups.
     const order = (f) => (f.status === "ok" ? 0 : 2) + (f.role === "primary" ? 0 : 1);
     const list = [...doc.findings].sort((a, b) => order(a) - order(b));
-    document.getElementById("findings").innerHTML = list.map(card).join("");
+    document.getElementById("findings").innerHTML = notice(list) + list.map(card).join("");
     const strip = document.getElementById("strip");
     const span = document.createElement("span");
     span.textContent = "Data through " + longDate(doc.data_through);
