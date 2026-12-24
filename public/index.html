@@ -27,15 +27,13 @@
   .flap a { text-decoration: none; border-bottom: 1.5px solid var(--ink); padding: 5px 0; align-self: flex-start; }
   .flap a:hover { border-bottom-width: 3px; }
   .belt { position: absolute; left: 0; right: 0; top: 446px; height: 4px; background: var(--khaki-dark); }
-  .legs { display: flex; gap: 12px; }
-  .legs span { width: 7px; height: 64px; background: var(--ink); border-radius: 0 0 2px 2px; }
   .name { margin-top: 28px; text-align: center; }
   @media (max-width: 640px) {
     body { padding-top: 28px; }
     .coat { grid-template-columns: 1fr; row-gap: 14px; }
     .flap { min-height: 0; }
     .flap.l, .flap.r { clip-path: none; padding: 26px 22px; }
-    .belt, .legs { display: none; }
+    .belt { display: none; }
   }
 </style>
 </head>
@@ -61,7 +59,6 @@
       <span class="belt" aria-hidden="true"></span>
     </section>
   </div>
-  <div class="legs" aria-hidden="true"><span></span><span></span></div>
   <p class="name small muted">Blake O'Connor</p>
 </main>
 </body>
